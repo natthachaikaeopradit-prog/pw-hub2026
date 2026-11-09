@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ใบขออนุญาตนำของออก</title>
+<meta name="theme-color" content="#0b1226">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1b1f2a;--mu:#6b7280;--bd:#d9dde5;--ac:#b45309;--ok:#16a34a;--ur:#dc2626;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#1a1d27;--tx:#eef0f5;--mu:#9aa1b2;--bd:#2f3444;--ac:#fbbf24;--ok:#4ade80;--ur:#f87171}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Sarabun","Noto Sans Thai",-apple-system,system-ui,sans-serif;font-size:16px}
+#app{max-width:760px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-inset-bottom,0px))}
+h1{font-size:20px;margin:6px 0 2px}h2{font-size:15px;margin:0}
+.mu{color:var(--mu);font-size:13px}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.top .grow{flex:1;min-width:140px}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+input,textarea,select{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);min-width:0}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);outline-offset:-1px}
+textarea{resize:vertical;min-height:54px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+@media(prefers-color-scheme:dark){.btn{color:#2a1500}}
+.btn.g{background:transparent;color:var(--ac);border:1px solid var(--bd)}
+.btn.s{padding:6px 10px;font-size:13px}
+.btn.d{background:transparent;color:var(--ur);border:1px solid var(--bd)}
+.btn:disabled{opacity:.45;cursor:default}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+.card>.hd{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.card>.hd h2{flex:1;min-width:120px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 86px 86px;gap:6px}
+label{display:block;font-size:12px;color:var(--mu);margin:6px 0 3px}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;margin-left:4px}
+.ok{color:var(--ok)}.ur{color:var(--ur)}.ac{color:var(--ac)}
+.it{border:1px solid var(--bd);border-radius:11px;padding:8px;margin-bottom:8px;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.it .r1{display:flex;gap:6px;align-items:center;margin-bottom:6px}.it .r1 b{min-width:26px;color:var(--ac)}
+.it .x{background:none;border:1px solid var(--bd);border-radius:8px;width:34px;height:34px;cursor:pointer;color:var(--mu);flex:none}
+.it .x.del{color:var(--ur)}.it .x:disabled{opacity:.35}
+.it .body{display:flex;gap:8px}
+.it .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ph{width:92px;flex:none}
+.ph .box{width:92px;height:92px;border-radius:10px;border:1px dashed var(--bd);background:var(--bg);display:grid;place-items:center;overflow:hidden;cursor:pointer;color:var(--mu);font-size:12px;text-align:center}
+.ph .box img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .bt{display:flex;gap:4px;margin-top:4px}.ph .bt button{flex:1;padding:4px 0;border:1px solid var(--bd);background:transparent;border-radius:7px;cursor:pointer;font-size:14px}
+.link{font-size:11px;color:var(--ok);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.link button{border:0;background:none;color:var(--ac);cursor:pointer;font-size:11px;text-decoration:underline;padding:0}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;padding:7px 4px;border:1px solid var(--bd);background:transparent;border-radius:8px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+@media(prefers-color-scheme:dark){.seg button.on{color:#2a1500}}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--bd);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar>div{max-width:760px;margin:0 auto;display:flex;gap:8px}.bar .btn{flex:1;padding:12px 8px}
+.li{display:flex;gap:8px;align-items:center}.li .t{font-weight:700}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#pv,#pk{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:20;display:none;flex-direction:column}
+#pv.on,#pk.on{display:flex}
+#pv .pb,#pk .pb{display:flex;gap:8px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd);align-items:center;flex-wrap:wrap}
+#pv .pb b,#pk .pb b{flex:1;min-width:120px}
+#pv .pg{flex:1;overflow:auto;padding:12px;text-align:center}
+#pv .pg img{width:100%;max-width:720px;display:block;margin:0 auto 12px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+#pk .lst{flex:1;overflow:auto;background:var(--bg);padding:10px 12px}
+#pk .srch{padding:8px 12px;background:var(--card);border-bottom:1px solid var(--bd)}
+#pk .srch input{margin:0}
+.pr{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px;margin-bottom:8px}
+.pr img,.pr .ni{width:54px;height:54px;border-radius:9px;object-fit:cover;flex:none;background:var(--bg);display:grid;place-items:center;font-size:22px}
+.pr .grow{flex:1;min-width:0}.pr .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#111827;color:#fff;padding:9px 16px;border-radius:12px;font-size:14px;z-index:30;display:none;max-width:90vw;text-align:center}
+.em{text-align:center;color:var(--mu);padding:26px 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 8px}.chips button{border:1px solid var(--bd);background:transparent;border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer;color:var(--mu)}
+body.emb #app{padding-top:50px}body.emb #pv .pb,body.emb #pk .pb{padding-top:52px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="bar" id="bar"><div></div></div>
+<div id="pv"><div class="pb"><b id="pvt">ตัวอย่าง</b><button class="btn s" id="pvd">⬇️ ดาวน์โหลด PDF</button><button class="btn s g" id="pvs" style="display:none">📤 แชร์</button><button class="btn s g" id="pvx">✕ ปิด</button></div><div class="pg" id="pvg"></div></div>
+<div id="pk"><div class="pb"><b>📦 เลือกของจากแอพสต็อก</b><button class="btn s g" id="pkr">🔄 โหลดใหม่</button><button class="btn s" id="pkx">เสร็จ</button></div><div class="srch"><input id="pks" placeholder="ค้นหาชื่อ / รหัส / ขนาด" autocomplete="off"><div class="mu" id="pkst" style="margin-top:4px"></div></div><div class="lst" id="pkl"></div></div>
+<datalist id="dl-unit"></datalist><datalist id="dl-name"></datalist>
+<div id="tt"></div>
+<script>
+(function(){
+"use strict";
+/* ตั้งค่า: ที่อยู่แอพสต็อกเมื่อเปิดไฟล์นี้เดี่ยว ๆ บนคอมตัวที่ 1 (ไฟล์เดียวกับ stock.html) ; เมื่อฝังอยู่ใน index.html จะคุยผ่านหน้าหลักเอง */
+var STOCK_PAGE="stock.html";
+var $=function(i){return document.getElementById(i)};
+function E(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var KEY="out_forms_v1",MEMSTORE=null;
+function load(){try{var x=localStorage.getItem(KEY);return x?JSON.parse(x):{forms:[],seq:0,cur:""}}catch(e){return MEMSTORE||{forms:[],seq:0,cur:""}}}
+function persist(){MEMSTORE=S;try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast("พื้นที่เก็บข้อมูลเต็ม — ลบรูป/ใบเก่า หรือกดส่งออกสำรองก่อน");return false}}
+var S=load(),view="edit",F=null,saveT=0;
+if(!S.forms)S.forms=[];if(!S.seq)S.seq=0;
+var EMB=false;try{EMB=window.parent!==window}catch(e){}if(EMB)document.body.classList.add('emb');
+var TYPES=["ยืมใช้ชั่วคราว","นำออกถาวร","ส่งซ่อม"],STAT=[["draft","ร่าง"],["approved","อนุมัติแล้ว"],["out","นำออกแล้ว"],["back","คืนแล้ว"]];
+var MACHINE="คอมพิวเตอร์เครื่องที่ 1";
+
+/* ---------- ข้อมูลฟอร์ม ---------- */
+function pad(n){n=String(n);while(n.length<3)n="0"+n;return n}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function newItem(){return{name:"",spec:"",qty:"",unit:"",remark:"",img:"",ref:null}}
+function newForm(){return{id:"o"+Date.now(),no:pad(S.seq+1),date:today(),machine:MACHINE,who:"",dept:"",dest:"",purpose:"",type:TYPES[0],ret:"",status:"draft",items:[newItem()],sign:{req:"",apr:"",grd:""},cut:null,back:null,ts:Date.now()}}
+function used(f){return f.items.some(function(r){return r.name.trim()||r.img})||f.who||f.dest||f.purpose}
+function find(id){return S.forms.find(function(x){return x.id==id})}
+function commit(){if(!F)return;F.ts=Date.now();var i=S.forms.findIndex(function(x){return x.id==F.id});
+  if(!used(F)){if(i>=0)S.forms.splice(i,1)}else{if(i>=0)S.forms[i]=F;else{S.forms.push(F);var n=parseInt(F.no,10);if(n>S.seq)S.seq=n}}
+  S.cur=F.id;return persist()}
+function later(){clearTimeout(saveT);saveT=setTimeout(function(){if(commit()){var b=$("sv");if(b)b.textContent="✓ บันทึกแล้ว";setTimeout(function(){var b=$("sv");if(b)b.textContent="💾 บันทึก"},1200)}},500)}
+function toast(m){var t=$("tt");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display="none"},3200)}
+function thDate(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m?(+m[3])+"/"+(+m[2])+"/"+(+m[1]+543):""}
+function qtyTxt(r){return[r.qty,r.unit].filter(Boolean).join(" ")}
+function linked(f){return f.items.filter(function(r){return r.ref&&r.ref.id&&Number(r.qty)>0})}
+
+/* ---------- เชื่อมแอพสต็อก ---------- */
+var pend={},CAT=null,CATINFO=null,sfWin=null,sfReady=null;
+function stockFrame(){if(sfReady)return sfReady;sfReady=new Promise(function(res){var f=document.createElement("iframe");f.style.cssText="position:fixed;width:1px;height:1px;left:-9px;top:-9px;border:0;opacity:0;pointer-events:none";f.src=STOCK_PAGE;f.addEventListener("load",function(){sfWin=f.contentWindow;setTimeout(function(){res(sfWin)},600)});document.body.appendChild(f)});return sfReady}
+function ask(req,cb){var rid="q"+Date.now()+Math.random().toString(36).slice(2,5),tries=0,done=false;req.rid=rid;
+  pend[rid]=function(d){if(done)return;done=true;delete pend[rid];cb(d)};
+  function send(){if(done)return;tries++;
+    if(EMB)try{parent.postMessage({pgTo:"stock",data:req},"*")}catch(e){}
+    else stockFrame().then(function(w){try{w.postMessage(req,"*")}catch(e){}});
+    setTimeout(function(){if(done)return;if(tries<3)send();else pend[rid]({ok:false,off:true,msg:"ติดต่อแอพสต็อกไม่ได้ (ลองเปิดหน้าสต็อกแล้วเข้าสู่ระบบก่อน)"})},4000)}
+  send()}
+window.addEventListener("message",function(e){var d=e.data;if(!d||typeof d!="object")return;if(d.pgFrom){if(d.pgFrom!="stock")return;d=d.data}
+  if(d&&d.outRes&&pend[d.rid])pend[d.rid](d)});
+/* แคชแคตตาล็อกไว้ใช้ตอนออฟไลน์ (ไม่เก็บรูป) */
+function readLocalCat(){try{var db=JSON.parse(localStorage.getItem("mep_company_tools")||"null");if(!db)return null;var out=[];Object.keys(db).forEach(function(c){(db[c]||[]).forEach(function(t){out.push({c:c,id:t.id,name:t.name,size:t.size,color:t.color,unit:t.unit,qty:t.qty,img:t.img||""})})});return out}catch(e){return null}}
+function fetchCat(cb){ask({outReq:"catalog"},function(d){
+  if(d&&d.ok){CAT=d.items||[];CATINFO={user:d.user||"",admin:!!d.admin,live:true};cb(true)}
+  else{var lc=readLocalCat();if(lc&&lc.length){CAT=lc;CATINFO={user:"",admin:false,live:false,msg:d&&d.msg};cb(true)}else{CAT=[];CATINFO={live:false,msg:(d&&d.msg)||"ไม่พบข้อมูลสต็อก"};cb(false)}}})}
+
+/* ---------- หน้าจอแก้ไข ---------- */
+function opts(){var n={},u={};["ชิ้น","ตัว","เครื่อง","อัน","ชุด","ใบ","กล่อง","ม้วน","เมตร","ถุง"].forEach(function(x){u[x]=1});
+  S.forms.concat(F?[F]:[]).forEach(function(f){f.items.forEach(function(r){if(r.name)n[r.name]=1;if(r.unit)u[r.unit]=1})});
+  var fill=function(id,o){$(id).innerHTML=Object.keys(o).slice(0,300).map(function(x){return'<option value="'+E(x)+'">'}).join("")};fill("dl-name",n);fill("dl-unit",u)}
+function itemHtml(r,i,n){var lk=r.ref&&r.ref.id;
+  return'<div class="it" data-i="'+i+'"><div class="r1"><b>'+(i+1)+'</b><input data-f="name" value="'+E(r.name)+'" placeholder="รายการของที่นำออก" list="dl-name" autocomplete="off">'
+  +'<button class="x" data-a="up" title="เลื่อนขึ้น"'+(i?"":" disabled")+'>▲</button><button class="x" data-a="dn" title="เลื่อนลง"'+(i<n-1?"":" disabled")+'>▼</button><button class="x del" data-a="del" title="ลบ">🗑</button></div>'
+  +'<div class="body"><div class="ph"><div class="box" data-a="pic">'+(r.img?'<img src="'+E(r.img)+'" alt="">':"📷<br>แตะเพื่อ<br>โหลดรูป")+'</div><div class="bt"><button data-a="pic" title="เลือกรูปจากเครื่อง">🖼</button><button data-a="cam" title="ถ่ายรูป">📷</button><button data-a="rmimg" title="ลบรูป"'+(r.img?"":" disabled")+'>✕</button></div></div>'
+  +'<div class="col"><input data-f="spec" value="'+E(r.spec)+'" placeholder="รุ่น / ขนาด / เลขเครื่อง (S/N)" autocomplete="off"><div class="g2"><input data-f="qty" value="'+E(r.qty)+'" placeholder="จำนวน" inputmode="decimal"><input data-f="unit" value="'+E(r.unit)+'" placeholder="หน่วย" list="dl-unit" autocomplete="off"></div><input data-f="remark" value="'+E(r.remark)+'" placeholder="หมายเหตุ (สภาพ / อุปกรณ์ที่แถม)" autocomplete="off"></div></div>'
+  +(lk?'<div class="link">🔗 ผูกกับสต็อก: '+E(r.ref.c)+' · '+E(r.ref.id)+(r.ref.max!=null?' · คงเหลือตอนเลือก '+E(r.ref.max):"")+(r.ref.img?'<button data-a="stkimg">ใช้รูปจากสต็อก</button>':"")+'<button data-a="unlink">ยกเลิกการผูก</button></div>':"")+'</div>'}
+function cutHtml(f){var lk=linked(f),h='<div class="card"><div class="hd"><h2>🔗 เชื่อมกับแอพสต็อก</h2><button class="btn s g" data-a="pick">📦 ดึงของจากสต็อก</button></div>';
+  if(f.cut){h+='<div class="ok">✓ ตัดสต็อกแล้ว'+(f.cut.pending?" (ส่งคำขอให้เจ้าของอนุญาตแล้ว — สต็อกจะตัดเมื่อเจ้าของกดอนุญาต)":"")+(f.cut.nos&&f.cut.nos.length?" · เลขที่รายการ "+E(f.cut.nos.join(", ")):"")+' <span class="mu">'+E(new Date(f.cut.ts).toLocaleString("th-TH"))+'</span></div>';
+    if(f.back)h+='<div class="ok" style="margin-top:4px">↩️ คืนเข้าสต็อกแล้ว '+E(new Date(f.back.ts).toLocaleString("th-TH"))+'</div>';
+    else if(!f.cut.pending)h+='<div class="acts"><button class="btn s g" data-a="back">↩️ ของคืนแล้ว — เติมกลับเข้าสต็อก</button></div>'}
+  else{h+='<div class="mu">'+(lk.length?"มี "+lk.length+" รายการที่ผูกกับสต็อก — เมื่อผู้อนุมัติเซ็นแล้ว กดตัดสต็อกได้เลย (ผู้ดูแลระบบตัดทันที · ผู้ใช้ทั่วไปส่งคำขอให้เจ้าของอนุญาต)":"ยังไม่มีรายการที่ผูกกับสต็อก — กด “ดึงของจากสต็อก” เพื่อเลือกของ (ได้ทั้งชื่อ ขนาด หน่วย และรูป) หรือจะพิมพ์เองก็ได้")+'</div>';
+    h+='<div class="acts"><button class="btn s" data-a="cut"'+(lk.length?"":" disabled")+'>📉 ตัดสต็อกตามใบนี้</button></div>'}
+  return h+'</div>'}
+function editHtml(){var f=F;opts();
+  return'<div class="top"><div class="grow"><h1>📤 ใบขออนุญาตนำของออก</h1><div class="mu">'+E(f.machine)+' · เลขที่ '+E(f.no)+' · บันทึกอัตโนมัติ</div></div><button class="btn s g" data-a="list">📚 ใบที่บันทึก ('+S.forms.length+')</button><button class="btn s" data-a="new">➕ ใบใหม่</button></div>'
+  +'<div class="card"><div class="g2"><div><label>เลขที่ใบ</label><input data-h="no" value="'+E(f.no)+'"></div><div><label>วันที่ขอ</label><input type="date" data-h="date" value="'+E(f.date)+'"></div></div>'
+  +'<label>เครื่อง / จุดที่ออกใบ</label><input data-h="machine" value="'+E(f.machine)+'">'
+  +'<div class="g2"><div><label>ผู้ขอนำออก</label><input data-h="who" value="'+E(f.who)+'" autocomplete="off"></div><div><label>แผนก / โครงการ</label><input data-h="dept" value="'+E(f.dept)+'" autocomplete="off"></div></div>'
+  +'<label>นำไปที่ (ปลายทาง)</label><input data-h="dest" value="'+E(f.dest)+'" placeholder="เช่น ไซต์งานลาดพร้าว / ร้านซ่อม" autocomplete="off">'
+  +'<label>วัตถุประสงค์</label><textarea data-h="purpose" placeholder="เช่น นำไปใช้ติดตั้งหน้างาน">'+E(f.purpose)+'</textarea>'
+  +'<label>ประเภทการนำออก</label><div class="seg">'+TYPES.map(function(t){return'<button data-a="type" data-v="'+E(t)+'"'+(f.type==t?' class="on"':"")+'>'+E(t)+'</button>'}).join("")+'</div>'
+  +'<label>กำหนดคืน (ถ้ายืม)</label><input type="date" data-h="ret" value="'+E(f.ret)+'">'
+  +'<label>สถานะใบ</label><div class="seg">'+STAT.map(function(t){return'<button data-a="stat" data-v="'+t[0]+'"'+(f.status==t[0]?' class="on"':"")+'>'+t[1]+'</button>'}).join("")+'</div></div>'
+  +'<div class="card"><div class="hd"><h2>รายการของที่นำออก</h2><button class="btn s g" data-a="pick">📦 จากสต็อก</button><button class="btn s g" data-a="add">+ เพิ่มรายการ</button></div>'
+  +'<div class="mu" style="margin:-4px 0 8px">แก้ไขชื่อ จำนวน และ <b>แตะกรอบรูป</b> เพื่อโหลดรูปจากเครื่อง (🖼) หรือถ่ายใหม่ (📷)</div>'
+  +f.items.map(function(r,i){return itemHtml(r,i,f.items.length)}).join("")+'</div>'
+  +cutHtml(f)
+  +'<div class="card"><div class="hd"><h2>ลายเซ็น (ชื่อที่พิมพ์ใต้เส้น)</h2></div><label>ผู้ขอนำออก</label><input data-g="req" value="'+E(f.sign.req)+'"><label>ผู้อนุมัติ</label><input data-g="apr" value="'+E(f.sign.apr)+'"><label>ผู้ตรวจ / รปภ. ประตู</label><input data-g="grd" value="'+E(f.sign.grd)+'"></div>'}
+function listHtml(){var l=S.forms.slice().sort(function(a,b){return(b.ts||0)-(a.ts||0)});
+  var h='<div class="top"><div class="grow"><h1>📚 ใบขออนุญาตที่บันทึกไว้</h1><div class="mu">'+l.length+' ใบ · เก็บในเครื่องนี้</div></div><button class="btn s" data-a="new">➕ ใบใหม่</button></div>';
+  if(!l.length)h+='<div class="em">ยังไม่มีใบ — กดใบใหม่แล้วกรอกรายการได้เลย</div>';
+  l.forEach(function(f){var st=(STAT.find(function(s){return s[0]==f.status})||[0,"ร่าง"])[1],n=f.items.filter(function(r){return r.name}).length,th=f.items.find(function(r){return r.img});
+    h+='<div class="card" data-id="'+E(f.id)+'"><div class="li">'+(th?'<img src="'+E(th.img)+'" style="width:48px;height:48px;border-radius:9px;object-fit:cover" alt="">':"")+'<div style="flex:1;min-width:0"><div class="t">ใบที่ '+E(f.no)+' <span class="pill '+(f.status=="out"?"ac":f.status=="back"?"ok":"")+'">'+st+'</span><span class="pill">'+n+' รายการ</span>'+(f.cut?'<span class="pill ok">ตัดสต็อกแล้ว</span>':"")+'</div><div class="mu">'+E(thDate(f.date))+(f.who?" · "+E(f.who):"")+(f.dest?" → "+E(f.dest):"")+'</div></div></div>'
+    +'<div class="acts"><button class="btn s" data-a="open">✏️ เปิด/แก้ไข</button><button class="btn s g" data-a="pdf">📄 PDF</button><button class="btn s g" data-a="dup">📑 ทำสำเนา</button><button class="btn s d" data-a="rm">🗑 ลบ</button></div></div>'});
+  h+='<div class="card"><div class="mu" style="margin-bottom:8px">สำรองข้อมูล (ข้ามเครื่อง / ข้ามคอมได้ รวมรูป)</div><div class="acts" style="margin:0"><button class="btn s g" data-a="exp">⬇️ ส่งออกไฟล์สำรอง</button><label class="btn s g" style="margin:0;display:inline-block;cursor:pointer">⬆️ นำเข้า<input type="file" id="imp" accept="application/json" style="display:none"></label></div></div>';
+  return h}
+function barHtml(){return view=="edit"?'<button class="btn g" id="sv" data-a="save">💾 บันทึก</button><button class="btn g" data-a="prev">👁 ตัวอย่าง</button><button class="btn" data-a="pdf">📄 สร้าง PDF</button>':'<button class="btn" data-a="new">➕ ใบใหม่</button><button class="btn g" data-a="edit">✏️ กลับไปแก้ใบ</button>'}
+function paint(){$("app").innerHTML=view=="edit"?editHtml():listHtml();$("bar").firstElementChild.innerHTML=barHtml()}
+
+/* ---------- รูป: โหลดจากเครื่อง ย่อให้เล็ก เก็บเป็น JPEG ---------- */
+function loadImgFile(file,cb){if(!file)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var mx=720,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,mx/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.78))};im.onerror=function(){toast("เปิดรูปนี้ไม่ได้")};im.src=rd.result};rd.readAsDataURL(file)}
+function pickImg(i,cam){var inp=document.createElement("input");inp.type="file";inp.accept="image/*";if(cam)inp.setAttribute("capture","environment");inp.style.display="none";document.body.appendChild(inp);
+  inp.onchange=function(){var fl=inp.files&&inp.files[0];inp.remove();loadImgFile(fl,function(d){F.items[i].img=d;commit();paint();toast("โหลดรูปแล้ว")})};
+  inp.click()}
+
+/* ---------- วาดหน้ากระดาษ A4 ด้วย canvas ---------- */
+var W=794,H=1123,SC=2,M=40,CW=W-2*M,LIM=H-120,FONT='"Sarabun","Noto Sans Thai","Leelawadee UI","Tahoma","Thonburi",sans-serif',LH=18,PADY=6,PADX=5;
+var scratch=document.createElement("canvas").getContext("2d"),SEG=null;try{if(typeof Intl!="undefined"&&Intl.Segmenter)SEG=new Intl.Segmenter("th",{granularity:"word"})}catch(e){}
+function fnt(b,sz){return(b?"bold ":"")+sz+"px "+FONT}
+function pieces(t){if(SEG){var o=[];for(var s of SEG.segment(t))o.push(s.segment);return o}return t.match(/[เ-ไ]?[฀-๿][ัิ-ฺ็-๎]*|\s+|[^฀-๿\s]+/g)||[]}
+function wrap(c,t,mw){t=String(t==null?"":t);var out=[];t.split("\n").forEach(function(par){var line="",ps=pieces(par);
+  ps.forEach(function(p){var test=line+p;if(c.measureText(test).width<=mw||!line){
+      if(c.measureText(test).width>mw&&!line){for(var ch of p){if(c.measureText(line+ch).width>mw&&line){out.push(line);line=ch}else line+=ch}}else line=test}
+    else{out.push(line.replace(/\s+$/,""));line=p.replace(/^\s+/,"")}});out.push(line.replace(/\s+$/,""))});return out}
+function fontsReady(){if(!document.fonts||!document.fonts.load)return Promise.resolve();return Promise.race([Promise.all([document.fonts.load("14px Sarabun"),document.fonts.load("bold 14px Sarabun")]),new Promise(function(r){setTimeout(r,2500)})])}
+function loadImgs(f){return Promise.all(f.items.map(function(r){return new Promise(function(res){if(!r.img){res(null);return}var im=new Image();im.onload=function(){res(im)};im.onerror=function(){res(null)};im.src=r.img})}))}
+
+function renderForm(f){return Promise.all([fontsReady(),loadImgs(f)]).then(function(z){var imgs=z[1];
+  var pages=[],cv,c,y;
+  function np(){cv=document.createElement("canvas");cv.width=W*SC;cv.height=H*SC;c=cv.getContext("2d");c.scale(SC,SC);c.fillStyle="#fff";c.fillRect(0,0,W,H);c.textBaseline="top";pages.push(cv);y=M}
+  function txt(t,x,yy,o){o=o||{};c.font=fnt(o.b,o.sz||12.5);c.fillStyle=o.col||"#111";c.textAlign=o.al||"left";c.fillText(t,x,yy)}
+  function line(x1,y1,x2,y2,w,col,dash){c.beginPath();c.lineWidth=w||.8;c.strokeStyle=col||"#222";c.setLineDash(dash||[]);c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])}
+  function box(x,yy,on){c.lineWidth=1;c.strokeStyle="#222";c.strokeRect(x,yy,11,11);if(on){c.beginPath();c.lineWidth=1.8;c.moveTo(x+2,yy+6);c.lineTo(x+4.6,yy+9);c.lineTo(x+9.5,yy+2);c.stroke()}}
+  np();
+  txt("ใบขออนุญาตนำของออก",W/2,y,{b:1,sz:24,al:"center"});y+=36;
+  txt("EQUIPMENT REMOVAL PERMIT",W/2,y,{sz:11,col:"#555",al:"center"});
+  txt("เลขที่ "+(f.no||""),W-M,M+2,{sz:11.5,b:1,al:"right",col:"#444"});y+=20;
+  if(f.machine){txt(f.machine,W/2,y,{b:1,sz:13.5,col:"#b45309",al:"center"});y+=24}else y+=6;
+  y+=6;
+  function field(label,val,x,w){c.font=fnt(1,12.5);var lw=c.measureText(label+" ").width;txt(label,x,y,{b:1});c.font=fnt(0,12.5);
+    var ls=val?wrap(c,val,w-lw-4):[""],yy=y;ls.forEach(function(l,i){txt(l,x+lw,yy+i*LH,{});line(x+lw,yy+i*LH+LH-1,x+w,yy+i*LH+LH-1,.6,"#777",[2,2])});return ls.length*LH}
+  var h1=field("วันที่ขอ:",thDate(f.date),M,265),h2=field("ผู้ขอนำออก:",f.who,M+285,CW-285);y+=Math.max(h1,h2)+6;
+  h1=field("แผนก/โครงการ:",f.dept,M,CW/2-10);h2=field("นำไปที่:",f.dest,M+CW/2+10,CW/2-10);y+=Math.max(h1,h2)+6;
+  y+=field("วัตถุประสงค์:",f.purpose,M,CW)+6;
+  /* ประเภท */
+  txt("ประเภท:",M,y,{b:1});var tx=M+52;TYPES.forEach(function(t){box(tx,y+2,f.type==t);txt(t,tx+16,y,{});c.font=fnt(0,12.5);tx+=16+c.measureText(t).width+22});
+  if(f.ret){txt("กำหนดคืน: "+thDate(f.ret),W-M,y,{b:1,al:"right"})}y+=28;
+  /* ตาราง */
+  var cols=[34,84,222,80,294],heads=["ลำดับ","รูป","รายการ / รุ่น / S-N","จำนวน","หมายเหตุ"],x0=M,hh=28,IMG=70;
+  var items=[];f.items.forEach(function(r,i){if(r.name.trim()||r.img)items.push({r:r,im:imgs[i]})});
+  if(!items.length)items.push({r:newItem(),im:null});
+  items.forEach(function(it){var r=it.r,mh=0;c.font=fnt(1,12.5);var n1=wrap(c,r.name,cols[2]-2*PADX);c.font=fnt(0,11);var n2=r.spec?wrap(c,r.spec,cols[2]-2*PADX):[];c.font=fnt(0,12.5);var n3=wrap(c,r.remark,cols[4]-2*PADX),n4=wrap(c,qtyTxt(r),cols[3]-2*PADX);
+    it.n1=n1;it.n2=n2;it.n3=n3;it.n4=n4;mh=Math.max(n1.length*LH+n2.length*15,n3.length*LH,n4.length*LH,it.im?IMG:0);it.h=Math.max(46,mh+2*PADY)});
+  function head(){fillR(x0,y,CW,hh,"#fde9c7");var xx=x0;heads.forEach(function(t,k){txt(t,xx+cols[k]/2,y+(hh-LH)/2,{b:1,sz:12,al:"center"});xx+=cols[k]});c.lineWidth=.9;c.strokeStyle="#222";c.strokeRect(x0,y,CW,hh);xx=x0;cols.forEach(function(w,k){if(k)line(xx,y,xx,y+hh);xx+=w});y+=hh}
+  function fillR(x,yy,w,h,col){c.fillStyle=col;c.fillRect(x,yy,w,h)}
+  txt("รายการของที่ขอนำออก",M,y+2,{b:1,sz:14});y+=26;head();
+  items.forEach(function(it,ri){if(y+it.h>LIM){np();head()}
+    var xx=x0,r=it.r;
+    txt(String(ri+1),xx+cols[0]/2,y+(it.h-LH)/2,{al:"center"});xx+=cols[0];
+    if(it.im){var iw=it.im.naturalWidth,ih=it.im.naturalHeight,k=Math.min((cols[1]-10)/iw,IMG/ih),dw=iw*k,dh=ih*k;c.drawImage(it.im,xx+(cols[1]-dw)/2,y+(it.h-dh)/2,dw,dh)}xx+=cols[1];
+    var ty=y+PADY;it.n1.forEach(function(s,i){txt(s,xx+PADX,ty+i*LH,{b:1})});it.n2.forEach(function(s,i){txt(s,xx+PADX,ty+it.n1.length*LH+i*15,{sz:11,col:"#444"})});xx+=cols[2];
+    it.n4.forEach(function(s,i){txt(s,xx+cols[3]/2,y+(it.h-it.n4.length*LH)/2+i*LH,{al:"center"})});xx+=cols[3];
+    it.n3.forEach(function(s,i){txt(s,xx+PADX,ty+i*LH,{})});
+    c.lineWidth=.9;c.strokeStyle="#222";c.strokeRect(x0,y,CW,it.h);xx=x0;cols.forEach(function(w,k){if(k)line(xx,y,xx,y+it.h);xx+=w});y+=it.h});
+  y+=10;txt("รวม "+items.filter(function(i){return i.r.name.trim()||i.im}).length+" รายการ",W-M,y,{b:1,al:"right",sz:12});y+=22;
+  var st=(STAT.find(function(s){return s[0]==f.status})||[0,""])[1];
+  if(f.status!="draft"&&st){txt("สถานะ: "+st,M,y-18,{sz:11.5,col:"#555"})}
+  /* ลายเซ็น */
+  var sh=104;if(y+sh>H-60)np();y+=10;
+  [["ผู้ขอนำออก",f.sign.req],["ผู้อนุมัติ",f.sign.apr],["ผู้ตรวจ / รปภ. ประตู",f.sign.grd]].forEach(function(s,k){var cx=M+CW/6+k*CW/3;
+    txt(s[0],cx,y,{b:1,al:"center"});txt(s[1]?"( "+s[1]+" )":"(                                        )",cx,y+52,{al:"center"});
+    if(!s[1])line(cx-85,y+68,cx+85,y+68,.7,"#444");else line(cx-85,y+72,cx+85,y+72,.7,"#444",[2,2]);
+    txt("วันที่: ____/____/____",cx,y+80,{al:"center",sz:11.5,col:"#333"})});
+  pages.forEach(function(p,i){var cx=p.getContext("2d");cx.setTransform(SC,0,0,SC,0,0);cx.textBaseline="top";cx.font=fnt(0,10.5);cx.fillStyle="#666";cx.textAlign="center";
+    cx.fillText("ใบขออนุญาตนำของออก เลขที่ "+(f.no||"")+" หน้า "+(i+1)+" จาก "+pages.length,W/2,H-38)});
+  return pages})}
+
+/* ---------- สร้างไฟล์ PDF (รูปหน้า A4 ฝังเป็น JPEG) ---------- */
+function b64bytes(d){var s=atob(d.split(",")[1]),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function buildPdf(pages){var enc=new TextEncoder(),parts=[],offs=[],len=0,PW=595.28,PH=841.89;
+  function push(x){var b=typeof x=="string"?enc.encode(x):x;parts.push(b);len+=b.length}
+  function obj(n,f){offs[n]=len;push(n+" 0 obj\n");f();push("\nendobj\n")}
+  var n=pages.length,kids=[];for(var i=0;i<n;i++)kids.push((3+3*i)+" 0 R");
+  push("%PDF-1.4\n");
+  obj(1,function(){push("<< /Type /Catalog /Pages 2 0 R >>")});
+  obj(2,function(){push("<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>")});
+  pages.forEach(function(cv,i){var jp=b64bytes(cv.toDataURL("image/jpeg",.92)),pn=3+3*i,cn=pn+1,im=pn+2,cs="q "+PW+" 0 0 "+PH+" 0 0 cm /Im0 Do Q";
+    obj(pn,function(){push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+PW+" "+PH+"] /Resources << /XObject << /Im0 "+im+" 0 R >> >> /Contents "+cn+" 0 R >>")});
+    obj(cn,function(){push("<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream")});
+    obj(im,function(){push("<< /Type /XObject /Subtype /Image /Width "+cv.width+" /Height "+cv.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jp.length+" >>\nstream\n");push(jp);push("\nendstream")})});
+  var total=2+3*n,xo=len,x="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";
+  for(var k=1;k<=total;k++)x+=("0000000000"+offs[k]).slice(-10)+" 00000 n \n";
+  push(x+"trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xo+"\n%%EOF\n");
+  return new Blob(parts,{type:"application/pdf"})}
+function fname(f){return"ใบขออนุญาตนำของออก_"+(f.no||"001")+".pdf"}
+function download(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},5000)}
+var PVF=null,PVB=null;
+function makePdf(f,showPrev){if(!used(f)){toast("ยังไม่มีรายการ");return}toast("กำลังสร้าง PDF…");
+  renderForm(f).then(function(pages){PVF=f;PVB=buildPdf(pages);
+    if(showPrev){$("pvg").innerHTML=pages.map(function(p){return'<img src="'+p.toDataURL("image/jpeg",.85)+'" alt="">'}).join("");$("pvt").textContent="ใบที่ "+f.no+" · "+pages.length+" หน้า";$("pvs").style.display=(navigator.canShare&&navigator.share)?"":"none";$("pv").classList.add("on");$("tt").style.display="none"}
+    else{download(PVB,fname(f));toast("สร้าง PDF แล้ว: "+fname(f))}}).catch(function(e){toast("สร้าง PDF ไม่สำเร็จ: "+(e&&e.message||e))})}
+$("pvx").onclick=function(){$("pv").classList.remove("on")};
+$("pvd").onclick=function(){if(PVB)download(PVB,fname(PVF))};
+$("pvs").onclick=function(){if(!PVB)return;var file=new File([PVB],fname(PVF),{type:"application/pdf"});navigator.share({files:[file],title:"ใบขออนุญาตนำของออก "+PVF.no}).catch(function(){})};
+
+/* ---------- เลือกของจากสต็อก ---------- */
+function pickRows(){var q=($("pks").value||"").trim().toLowerCase(),l=(CAT||[]).filter(function(t){return!q||(t.name+" "+t.id+" "+(t.size||"")+" "+(t.color||"")+" "+t.c).toLowerCase().indexOf(q)>=0}).slice(0,150);
+  $("pkl").innerHTML=l.length?l.map(function(t,i){var k=CAT.indexOf(t),inF=F.items.some(function(r){return r.ref&&r.ref.c==t.c&&String(r.ref.id)==String(t.id)});
+    return'<div class="pr">'+(t.img?'<img src="'+E(t.img)+'" alt="">':'<div class="ni">📦</div>')+'<div class="grow"><div class="nm">'+E(t.name)+'</div><div class="mu">'+E(t.id)+' · '+E(t.c)+'<br>'+E([t.size,t.color].filter(function(x){return x&&x!="-"}).join(" · "))+' · คงเหลือ <b>'+E(t.qty)+" "+E(t.unit||"")+'</b></div></div><button class="btn s'+(inF?" g":"")+'" data-k="'+k+'">'+(inF?"✓ เพิ่มอีก":"+ เพิ่ม")+'</button></div>'}).join(""):'<div class="em">'+(CAT&&CAT.length?"ไม่พบรายการที่ค้นหา":"ไม่มีข้อมูลสต็อก")+'</div>'}
+function openPick(){$("pk").classList.add("on");$("pkl").innerHTML='<div class="em">กำลังโหลดจากแอพสต็อก…</div>';$("pkst").textContent="";
+  fetchCat(function(ok){$("pkst").innerHTML=CATINFO.live?'<span class="ok">● เชื่อมสต็อกแล้ว'+(CATINFO.user?" · "+E(CATINFO.user):"")+'</span> · '+CAT.length+' รายการ':'<span class="ur">● ไม่ได้เชื่อมสต็อกสด</span>'+(ok?" — ใช้ข้อมูลที่เครื่องนี้จำไว้ ("+CAT.length+" รายการ)":"")+'<br>'+E(CATINFO.msg||"");pickRows()})}
+$("pks").addEventListener("input",pickRows);
+$("pkx").onclick=function(){$("pk").classList.remove("on");paint()};
+$("pkr").onclick=openPick;
+$("pkl").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;var t=CAT[+b.dataset.k];if(!t)return;
+  var first=F.items.length==1&&!F.items[0].name.trim()&&!F.items[0].img?0:-1,it=first==0?F.items[0]:newItem();
+  it.name=t.name||"";it.spec=[t.size,t.color].filter(function(x){return x&&x!="-"}).join(" · ");it.qty="1";it.unit=t.unit||"";it.img=t.img||"";it.ref={c:t.c,id:t.id,max:t.qty,img:!!t.img};
+  if(first<0)F.items.push(it);commit();pickRows();toast("เพิ่ม “"+it.name+"” แล้ว")});
+
+/* ---------- ตัดสต็อก / คืนสต็อก ---------- */
+function stockAct(kind){var lk=linked(F);if(!lk.length){toast("ไม่มีรายการที่ผูกกับสต็อก");return}
+  var over=lk.filter(function(r){return r.ref.max!=null&&Number(r.qty)>Number(r.ref.max)});
+  var msg=(kind=="cut"?"ตัดสต็อก ":"คืนเข้าสต็อก ")+lk.map(function(r){return r.name+" "+r.qty+(r.unit||"")}).join(", ")+" ?";if(over.length&&kind=="cut")msg+="\n\n⚠️ จำนวนเกินที่เหลือตอนเลือก: "+over.map(function(r){return r.name}).join(", ");
+  if(!confirm(msg))return;commit();toast("กำลังส่งไปแอพสต็อก…");
+  ask({outReq:kind,no:F.no,who:F.who,job:(F.purpose||F.dept||"นำของออก"),place:F.dest,lines:lk.map(function(r){return{c:r.ref.c,id:r.ref.id,n:Number(r.qty)}})},function(d){
+    if(d&&d.ok){if(kind=="cut"){F.cut={ts:Date.now(),nos:d.nos||[],pending:!!d.pending};if(F.status=="draft"||F.status=="approved")F.status="out"}else F.back={ts:Date.now(),nos:d.nos||[]};
+      commit();paint();toast(d.pending?"ส่งคำขอให้เจ้าของอนุญาตแล้ว":(kind=="cut"?"ตัดสต็อกแล้ว":"คืนเข้าสต็อกแล้ว"))}
+    else toast("ไม่สำเร็จ: "+((d&&d.msg)||"ไม่ทราบสาเหตุ"))})}
+
+/* ---------- เหตุการณ์ ---------- */
+function curRow(t){var it=t.closest(".it");return it?+it.dataset.i:-1}
+$("app").addEventListener("input",function(e){var t=e.target;if(!F)return;
+  if(t.dataset.h){F[t.dataset.h]=t.value;later();return}
+  if(t.dataset.g){F.sign[t.dataset.g]=t.value;later();return}
+  if(t.dataset.f){var i=curRow(t);if(i>=0){F.items[i][t.dataset.f]=t.value;later()}}});
+function act(b){var a=b.dataset.a;
+  if(a=="type"){F.type=b.dataset.v;later();paint();return}
+  if(a=="stat"){F.status=b.dataset.v;later();paint();return}
+  if(a=="add"){F.items.push(newItem());paint();var l=document.querySelectorAll('.it input[data-f="name"]');if(l.length)l[l.length-1].focus();later();return}
+  if(a=="pick"){commit();openPick();return}
+  if(a=="cut"){stockAct("cut");return}
+  if(a=="back"){stockAct("return");return}
+  if(a=="pic"||a=="cam"||a=="rmimg"||a=="del"||a=="up"||a=="dn"||a=="unlink"||a=="stkimg"){var i=curRow(b);if(i<0)return;var l=F.items,r=l[i];
+    if(a=="pic"){pickImg(i,false);return}if(a=="cam"){pickImg(i,true);return}
+    if(a=="rmimg"){r.img="";later();paint();return}
+    if(a=="unlink"){r.ref=null;later();paint();return}
+    if(a=="stkimg"){var t=(CAT||[]).find(function(x){return r.ref&&x.c==r.ref.c&&String(x.id)==String(r.ref.id)});if(t&&t.img){r.img=t.img;later();paint()}else toast("เปิด “ดึงของจากสต็อก” เพื่อโหลดรูปจากสต็อกก่อน");return}
+    if(a=="del"){if(l.length>1)l.splice(i,1);else l[0]=newItem()}
+    else if(a=="up"&&i>0){var t1=l[i];l[i]=l[i-1];l[i-1]=t1}else if(a=="dn"&&i<l.length-1){var t2=l[i];l[i]=l[i+1];l[i+1]=t2}
+    later();paint();return}
+  if(a=="save"){if(commit())toast("บันทึกแล้ว");return}
+  if(a=="prev"){commit();makePdf(F,true);return}
+  if(a=="pdf"&&view=="edit"){commit();makePdf(F,false);return}
+  if(a=="list"){commit();view="list";paint();return}
+  if(a=="edit"){view="edit";if(!F)F=newForm();paint();return}
+  if(a=="new"){commit();F=newForm();view="edit";paint();scrollTo(0,0);return}
+  var card=b.closest("[data-id]");if(!card)return;var f=find(card.dataset.id);if(!f)return;
+  if(a=="open"){F=JSON.parse(JSON.stringify(f));view="edit";paint();scrollTo(0,0)}
+  else if(a=="pdf")makePdf(f,false);
+  else if(a=="dup"){var c=JSON.parse(JSON.stringify(f));c.id="o"+Date.now();c.no=pad(S.seq+1);c.date=today();c.status="draft";c.cut=null;c.back=null;S.forms.push(c);S.seq=Math.max(S.seq,parseInt(c.no,10));persist();paint();toast("ทำสำเนาเป็นใบ "+c.no)}
+  else if(a=="rm"){if(confirm("ลบใบที่ "+f.no+" ?")){S.forms=S.forms.filter(function(x){return x.id!=f.id});if(F&&F.id==f.id)F=null;persist();paint()}}
+  else if(a=="exp"){download(new Blob([JSON.stringify(S)],{type:"application/json"}),"ใบนำของออก_สำรอง.json")}}
+$("app").addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(b)act(b)});
+$("bar").addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(b)act(b)});
+$("app").addEventListener("change",function(e){if(e.target.id!="imp")return;var fl=e.target.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result),n=0;(d.forms||[]).forEach(function(f){if(f&&f.id&&f.items&&!find(f.id)){S.forms.push(f);n++;var k=parseInt(f.no,10);if(k>S.seq)S.seq=k}});persist();paint();toast("นำเข้า "+n+" ใบ")}catch(x){toast("ไฟล์ไม่ถูกต้อง")}};rd.readAsText(fl)});
+/* เริ่มต้น */
+var last=S.cur&&find(S.cur);F=last?JSON.parse(JSON.stringify(last)):newForm();if(!F.items||!F.items.length)F.items=[newItem()];if(!F.sign)F.sign={req:"",apr:"",grd:""};paint();
+window.__out={S:function(){return S},F:function(){return F},render:renderForm,build:buildPdf,cat:function(){return CAT}};
+})();
+</script>
+</body>
+</html>
