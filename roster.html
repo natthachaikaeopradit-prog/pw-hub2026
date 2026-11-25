@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PW-Hub | ตารางวันทำงาน</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--tx:#1f2937;--mu:#6b7280;--bd:#e5e7eb;--ac:#2563eb;--we:#fde8e8;--sat:#ff5252;--satb:#ffcf8a;--sun:#ff5252;--sunb:#ffa8a8}
+@media(prefers-color-scheme:dark){:root{--bg:#111827;--card:#1f2937;--tx:#f3f4f6;--mu:#9ca3af;--bd:#374151;--ac:#60a5fa;--we:#3b2226;--sat:#c93a3a;--satb:#6b4208;--sun:#c93a3a;--sunb:#6e2a2f}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Sarabun,system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:16px}
+h1{font-size:22px;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.top a{color:var(--mu);text-decoration:none;font-size:14px}
+.mo{display:flex;align-items:center;gap:6px;margin-left:auto}
+.mo b{min-width:150px;text-align:center;font-size:18px}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:5px 12px;cursor:pointer}
+button:hover{border-color:var(--ac)}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pal button{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 6px}
+.pal button.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.sw{width:18px;height:18px;border-radius:4px;border:1px solid #0006;background:var(--c,transparent);box-shadow:inset 0 0 0 30px var(--c,transparent)}
+.hint{color:var(--mu);font-size:13px;margin:0 0 10px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:12px}
+table{border-collapse:collapse;user-select:none}
+th,td{border:1px solid var(--bd);text-align:center;padding:0}
+thead th{font-size:12px;font-weight:600;padding:3px 0;min-width:36px}
+thead th small{display:block;font-weight:400;color:var(--mu)}
+thead th.sat{background:var(--sat);box-shadow:inset 0 0 0 60px var(--sat)}thead th.sun{background:var(--sun);box-shadow:inset 0 0 0 60px var(--sun)}
+
+thead th.sat,thead th.sun{font-weight:800;color:#111}
+@media(prefers-color-scheme:dark){thead th.sat,thead th.sun{color:#fff}}
+@media print{thead th.sat,thead th.sun{color:#111}}
+thead th.today{outline:3px solid var(--ac);outline-offset:-3px}
+.nm{position:sticky;left:0;background:var(--card);z-index:2;min-width:110px;text-align:left;padding:0 10px;font-weight:600;cursor:pointer;white-space:nowrap}
+td.c{background:var(--c,transparent);box-shadow:inset 0 0 0 60px var(--c,transparent);height:38px;min-width:36px;max-width:36px;font-size:9px;line-height:1.1;color:#111;cursor:pointer;overflow:hidden}
+td.c.u{color:#fff}
+td.tt{min-width:56px;font-weight:700;padding:0 8px}
+tfoot td{font-size:13px;font-weight:600;padding:4px 0;background:var(--bg)}
+h2{font-size:17px;margin:20px 0 8px}
+.sum td,.sum th{padding:6px 10px;font-size:14px}
+.sum th{background:var(--bg);font-weight:600}
+.sum td:first-child{text-align:left;font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+html,body,*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+.lg{display:none}
+@page{size:A4 landscape;margin:8mm}
+@media print{:root{--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#888;--we:#fde8e8;--sat:#ff5252;--satb:#ffcf8a;--sun:#ff5252;--sunb:#ffa8a8}
+.top a,.pal,.hint,.act,.mo button{display:none}body{padding:0;font-size:11px}
+.wrap{overflow:visible;border:0}table{width:100%}thead th,td.c{min-width:0;max-width:none}td.c{height:30px;font-size:8px}.nm{position:static;min-width:80px}
+.lg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;font-size:12px}.lg span{display:flex;align-items:center;gap:4px}
+h2{break-before:avoid}
+.wrap{overflow:visible!important}#tb{table-layout:fixed}#tb .nm{width:84px}#tb .tt{width:42px;min-width:0}
+td.c{height:36px;font-size:7px;line-height:1.1;vertical-align:top;padding-top:2px}
+td.c::before{content:attr(data-l);display:block;font-size:8px;font-weight:700}
+#lg{display:flex!important}.sw{border:1px solid #000}}
+</style></head><body>
+<div class="top"><div><h1>📅 ตารางวันทำงาน</h1><a href="index.html">← กลับหน้าหลัก</a></div>
+<div class="mo"><button id="pv">‹</button><b id="mt"></b><button id="nx">›</button></div></div>
+<div class="pal" id="pal"></div>
+<p class="hint">วันเสาร์-อาทิตย์เป็นสีแดง (วันหยุด) อัตโนมัติ ถ้าจะให้ทำงานให้ลงสี "วันทำงาน" หรือ "ล้างช่อง" ให้เป็นช่องว่าง · วันธรรมดาที่ยังไม่ถึงจะเป็นช่องสีขาว (ยังไม่นับในสรุป) จนกว่าจะถึงวัน หรือจนกว่าคุณจะลงสีเอง · เลือกสีด้านบน แล้วคลิก (หรือลากเมาส์) บนช่องวันที่เพื่อลงสถานะ · เลือก ✏️ โน้ต แล้วคลิกช่องเพื่อเขียนหมายเหตุ · คลิกชื่อเพื่อแก้ชื่อ/ลบ</p>
+<div class="lg" id="lg"></div>
+<div class="wrap"><table id="tb"></table></div>
+<h2>สรุปประจำเดือน</h2>
+<div class="wrap"><table class="sum" id="sm"></table></div>
+<div class="act"><button id="ad">+ เพิ่มคน</button><button id="rs">รีเซ็ตเดือนนี้</button><button id="cs">⬇ ดาวน์โหลด CSV</button><button onclick="print()">🖨 พิมพ์</button></div>
+<script>
+const ST={W:['วันทำงาน','#2ee62e'],O:['วันหยุด','#ff2a2a'],G:['ทำที่โกดัง','#6fa84a'],L:['ลา','#ffee33'],M:['วันหยุด/ทำงาน','#cdd7f6'],U:['ไม่รู้ ทำ/หยุด','#1a1aff'],H:['ลา/ทำครึ่งวัน','#ffecc8'],'.':['ล้างช่อง','']};
+const MN=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const DN=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const K='pwhub_roster_v1';
+const SEED={'พี่ท็อป':['OWWWWWWMWWWWWMMOWWWWWOWWWWWOO.',{}],'พี่กมล':['OWWWWWWOWWLWWMOOWWWWWOWWWWWOO.',{11:'ลา'}],'พี่โด่ง':['OWWWWWLMWWWWWMMOWWWWWOWWWWWOO.',{7:'ลา'}],'ต้าร์':['OWWWWWWMWWWWHMMOWWWWWOWWWWWOO.',{13:'ลา/ทำครึ่งวัน'}],'พี่น้อม':['OWWWWWWOWGGGGMOUWWWWWOWWWWWOO.',{10:'ทำที่โกดัง',16:'?'}],'ทีมพี่รุธ':['OWWWWWWOWWWWWWWOWWWWWOWWWWWOO.',{30:'ดูหน้างาน'}]};
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S){S={people:Object.keys(SEED),m:{'2026-11':{}}};for(const p in SEED)S.m['2026-11'][p]={c:SEED[p][0].split(''),n:SEED[p][1]}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const now=new Date();let Y=now.getFullYear(),M=now.getMonth(),brush='W',drag=false;
+const $=s=>document.querySelector(s);
+const key=()=>Y+'-'+(M+1),dim=()=>new Date(Y,M+1,0).getDate();
+function rec(p){const m=S.m[key()]||(S.m[key()]={});if(!m[p]){const c=[];for(let d=1;d<=dim();d++)c.push([0,6].includes(new Date(Y,M,d).getDay())?'O':'W');m[p]={c,n:{}}}if(!m[p].e){m[p].e={};if(key()=='2026-11')for(let d=1;d<=dim();d++){const w=new Date(Y,M,d).getDay();if((w==0||w==6)&&m[p].c[d-1]!='O')m[p].e[d]=1}}
+ return m[p]}
+function eff(r,d){if(r.e[d])return r.c[d-1]||'.';const w=new Date(Y,M,d).getDay();if(w==0||w==6)return 'O';const t=new Date();t.setHours(0,0,0,0);return new Date(Y,M,d)>t?'.':(r.c[d-1]||'.')}
+const LB={W:'ทำ',O:'หยุด',G:'โกดัง',L:'ลา',M:'หยุด/ทำ',U:'?',H:'ครึ่งวัน'};
+const wk=d=>({0:'sun',6:'sat'})[new Date(Y,M,d).getDay()]||'';
+const isToday=d=>{const t=new Date();return t.getFullYear()==Y&&t.getMonth()==M&&t.getDate()==d};
+function pal(){$('#lg').innerHTML=Object.entries(ST).filter(([k])=>k!='.').map(([k,v])=>`<span><i class="sw" style="--c:${v[1]}"></i>${v[0]}</span>`).join('');
+ $('#pal').innerHTML=Object.entries(ST).map(([k,v])=>`<button data-b="${k}" class="${brush==k?'on':''}"><i class="sw" style="--c:${v[1]||'transparent'}"></i>${v[0]}</button>`).join('')+`<button data-b="N" class="${brush=='N'?'on':''}">✏️ โน้ต</button>`}
+function paint(td){const p=td.dataset.p,d=+td.dataset.d,r=rec(p);
+ if(brush=='N'){const t=prompt(`โน้ต ${p} วันที่ ${d}`,r.n[d]||'');if(t===null)return;t?r.n[d]=t:delete r.n[d]}else{r.c[d-1]=brush;r.e[d]=1}
+ save();render()}
+function render(){
+ $('#mt').textContent=MN[M]+' '+(Y+543);const n=dim();
+ let h='<thead><tr><th class="nm" style="cursor:default">ชื่อ</th>';
+ for(let d=1;d<=n;d++){const w=new Date(Y,M,d).getDay();h+=`<th class="${w==0?'sun':w==6?'sat':''}${isToday(d)?' today':''}">${d}<small>${DN[w]}</small></th>`}
+ h+='<th>ทำงาน<small>วัน</small></th></tr></thead><tbody>';
+ const cnt=Array(n+1).fill(0);
+ S.people.forEach(p=>{const r=rec(p);let tot=0;h+=`<tr><td class="nm" data-name="${p}">${p}</td>`;
+  for(let d=1;d<=n;d++){const c=eff(r,d),nt=r.n[d]||'';if(c=='W'||c=='G'){tot++;cnt[d]++}if(c=='H'){tot+=.5;cnt[d]+=.5}
+   h+=`<td class="c ${c=='U'?'u':''} ${wk(d)}" data-p="${p}" data-d="${d}" style="--c:${ST[c][1]||'transparent'}" data-l="${LB[c]||''}" title="${nt}">${nt}</td>`}
+  h+=`<td class="tt">${tot}</td></tr>`});
+ h+='</tbody><tfoot><tr><td class="nm" style="background:var(--bg)">คนทำงาน/วัน</td>';
+ for(let d=1;d<=n;d++)h+=`<td class="${wk(d)}">${cnt[d]||'-'}</td>`;h+='<td></td></tr></tfoot>';
+ $('#tb').innerHTML=h;
+ const ks=['W','G','H','L','O','M','U'];
+ let s='<tr><th>ชื่อ</th>'+ks.map(k=>`<th><i class="sw" style="--c:${ST[k][1]};display:inline-block;vertical-align:middle;margin-right:4px"></i>${ST[k][0]}</th>`).join('')+'<th>รวมวันทำงาน</th></tr>';
+ const all={};
+ S.people.forEach(p=>{const r=rec(p),c={};ks.forEach(k=>c[k]=0);for(let d=1;d<=n;d++)if(c[eff(r,d)]!=null)c[eff(r,d)]++;
+  ks.forEach(k=>all[k]=(all[k]||0)+c[k]);const t=c.W+c.G+c.H*.5;all.t=(all.t||0)+t;
+  s+=`<tr><td>${p}</td>`+ks.map(k=>`<td>${c[k]||'-'}</td>`).join('')+`<td><b>${t}</b></td></tr>`});
+ s+='<tr><td>รวมทุกคน</td>'+ks.map(k=>`<td><b>${all[k]||'-'}</b></td>`).join('')+`<td><b>${all.t||0}</b></td></tr>`;
+ $('#sm').innerHTML=s;pal()}
+$('#pal').onclick=e=>{const b=e.target.closest('button');if(b){brush=b.dataset.b;pal()}};
+$('#tb').addEventListener('pointerdown',e=>{const td=e.target.closest('td.c');if(td){drag=e.pointerType=='mouse'&&brush!='N';paint(td)}});
+$('#tb').addEventListener('pointermove',e=>{if(!drag)return;const td=document.elementFromPoint(e.clientX,e.clientY)?.closest('td.c');if(td&&rec(td.dataset.p).c[td.dataset.d-1]!=brush)paint(td)});
+addEventListener('pointerup',()=>drag=false);
+$('#tb').onclick=e=>{const t=e.target.closest('td.nm[data-name]');if(!t)return;const o=t.dataset.name,v=prompt('แก้ชื่อ (เว้นว่าง = ลบคนนี้ออก)',o);if(v===null)return;
+ if(!v.trim()){if(!confirm('ลบ '+o+' ?'))return;S.people=S.people.filter(x=>x!=o)}
+ else if(v!=o&&!S.people.includes(v)){S.people=S.people.map(x=>x==o?v:x);for(const m in S.m)if(S.m[m][o]){S.m[m][v]=S.m[m][o];delete S.m[m][o]}}
+ save();render()};
+$('#pv').onclick=()=>{M--;if(M<0){M=11;Y--}render()};
+$('#nx').onclick=()=>{M++;if(M>11){M=0;Y++}render()};
+$('#ad').onclick=()=>{const v=prompt('ชื่อคนใหม่');if(v&&v.trim()&&!S.people.includes(v.trim())){S.people.push(v.trim());save();render()}};
+$('#rs').onclick=()=>{if(confirm('รีเซ็ตตารางเดือนนี้เป็นค่าเริ่มต้น (อาทิตย์หยุด)?')){delete S.m[key()];save();render()}};
+$('#cs').onclick=()=>{const n=dim();let o='ชื่อ,'+Array.from({length:n},(_,i)=>i+1).join(',')+',รวมวันทำงาน\n';
+ S.people.forEach(p=>{const r=rec(p);let t=0;const row=r.c.map((_,i)=>{const c=eff(r,i+1);if(c=='.')return '';if(c=='W'||c=='G')t++;if(c=='H')t+=.5;return ST[c][0].replace(/^วัน/,'')+(r.n[i+1]?'('+r.n[i+1]+')':'')});o+=`"${p}",${row.map(x=>'"'+x+'"').join(',')},${t}\n`});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+o],{type:'text/csv'}));a.download='roster-'+key()+'.csv';a.click()};
+let last=new Date().toDateString();setInterval(()=>{const n=new Date().toDateString();if(n!=last){last=n;render()}},60000);
+render();
+</script></body></html>
