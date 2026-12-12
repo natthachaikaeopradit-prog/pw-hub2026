@@ -6,7 +6,7 @@
 <title>ใบขออนุญาตนำของออก</title>
 <meta name="theme-color" content="#0b1226">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--tx:#1b1f2a;--mu:#6b7280;--bd:#d9dde5;--ac:#b45309;--ok:#16a34a;--ur:#dc2626;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#1a1d27;--tx:#eef0f5;--mu:#9aa1b2;--bd:#2f3444;--ac:#fbbf24;--ok:#4ade80;--ur:#f87171}}
@@ -70,6 +70,78 @@ label{display:block;font-size:12px;color:var(--mu);margin:6px 0 3px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 8px}.chips button{border:1px solid var(--bd);background:transparent;border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer;color:var(--mu)}
 body.emb #app{padding-top:50px}body.emb #pv .pb,body.emb #pk .pb{padding-top:52px}
 </style>
+<!-- PWSYNC:BEGIN ซิงค์ข้ามเครื่องผ่าน Firebase (โปรเจกต์เดียวกับ stock · คอลเลกชัน mep_data · เอกสารขึ้นต้น pw_) -->
+<script>
+(function(){var P=window.PWS=window.PWS||{};P.q=[];P.reg=function(c){P.q.push(c)};P.poke=function(){P.pk=1};
+P.h=function(s){s=String(s);var a=0xdeadbeef,b=0x41c6ce57,i,c;for(i=0;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+ a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
+ return(4294967296*(2097151&b)+(a>>>0)).toString(36)+s.length.toString(36)};
+var el=null,T={ok:["#16a34a","☁ ซิงค์แล้ว"],busy:["#2563eb","☁ กำลังซิงค์…"],wait:["#d97706","☁ กำลังเชื่อมต่อ…"],error:["#dc2626","☁ ออฟไลน์ · เก็บในเครื่องนี้"]};
+P.say=function(s,m){var t=T[s]||T.wait;if(!el){el=document.createElement("div");el.id="pws";
+ el.style.cssText="position:fixed;top:3px;right:6px;z-index:40;font:11px/1.7 system-ui,sans-serif;padding:0 8px;border-radius:99px;border:1px solid;background:rgba(127,127,127,.14);cursor:pointer";
+ el.onclick=function(){P.poke()};(document.body||document.documentElement).appendChild(el)}
+ el.style.color=t[0];el.style.borderColor=t[0];el.textContent=t[1];el.title=(m||"")+" (แตะเพื่อซิงค์ใหม่)"};
+setTimeout(function(){if(!P.ok)P.say("error","โหลดระบบซิงค์ไม่ได้ (ไม่มีอินเทอร์เน็ต?) — ข้อมูลยังบันทึกในเครื่องนี้")},9000)})();
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+import{initializeFirestore,getFirestore,collection,doc,onSnapshot,writeBatch,query,where,documentId}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+const P=window.PWS,CFG={apiKey:"AIzaSyD0d-Ndb5O0WuNV-fuSPyHa6c6izYqqyJ0",authDomain:"mep-stock-fca42.firebaseapp.com",projectId:"mep-stock-fca42",storageBucket:"mep-stock-fca42.firebasestorage.app",messagingSenderId:"348108889915",appId:"1:348108889915:web:450a9fe83ad7591632211e"};
+const COL="mep_data",CH=250000,PFX="pw_",NS={},mem={},known={};
+let db,ready=false,busy=false,again=false,retryT=0,pokeT=0;
+const lsG=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const H=P.h;
+function reg(c){c.bk="pwsync_last_"+(c.bk||c.ns);c.last=lsG(c.bk)||{};NS[c.ns]=c;mem[c.ns]={};if(ready)poke()}
+function poke(){clearTimeout(pokeT);pokeT=setTimeout(tick,700)}
+async function put(ns,id,j,del,prev){
+ const b=writeBatch(db),k=PFX+ns+"_"+id,key=ns+"_"+id,t=Date.now();let n=0;
+ if(!del){const parts=[];for(let i=0;i<j.length;){let e=Math.min(i+CH,j.length);const cc=j.charCodeAt(e-1);if(e<j.length&&cc>=0xD800&&cc<=0xDBFF)e--;parts.push(j.slice(i,e));i=e}
+  if(!parts.length)parts.push("");parts.forEach((p,i)=>b.set(doc(db,COL,k+"_c"+i),{d:p}));n=parts.length;b.set(doc(db,COL,k),{n:n,t:t})}
+ else{const c=NS[ns];b.set(doc(db,COL,k),{n:0,t:t,del:1,d:JSON.stringify(c.stub?c.stub(prev):null)})}
+ for(let i=n;i<(known[key]||0);i++)b.delete(doc(db,COL,k+"_c"+i));
+ await b.commit();known[key]=n}
+async function tick(){
+ if(!ready)return;if(busy){again=true;return}busy=true;
+ try{do{again=false;
+  for(const ns in NS){const c=NS[ns];if(c.ro)continue;const cur=c.get(),L=c.last,jobs=[];
+   for(const id in cur){const j=JSON.stringify(cur[id]),h=H(j);mem[ns][id]=cur[id];if(L[id]!==h)jobs.push([id,j,h,0])}
+   for(const id in L)if(L[id]!=="-"&&cur[id]===undefined)jobs.push([id,null,"-",1]);
+   for(const[id,j,h,del]of jobs){P.say("busy");await put(ns,id,j,del,mem[ns][id]);L[id]=h;lsS(c.bk,L)}}
+ }while(again);P.say("ok")}
+ catch(e){console.error("PWSync write",e);P.say("error",(e.code||"")+" "+(e.message||""));clearTimeout(retryT);retryT=setTimeout(tick,15000)}
+ busy=false}
+function onSnap(snap){
+ const metas={},ch={};
+ snap.forEach(d=>{const m=/^pw_([a-z]+)_([A-Za-z0-9]+)(?:_c(\d+))?$/.exec(d.id);if(!m)return;const x=d.data(),k=m[1]+"_"+m[2];
+  if(m[3]!==undefined)(ch[k]||(ch[k]={}))[+m[3]]=x.d||"";else metas[k]={ns:m[1],id:m[2],n:x.n||0,t:x.t||0,del:!!x.del,d:x.d}});
+ if(!ready){if(snap.metadata.fromCache){P.say("wait");return}ready=true}
+ const chg={};
+ for(const k in metas){const m=metas[k],c=NS[m.ns];known[k]=m.n;if(!c)continue;
+  let j=null,h="-";
+  if(!m.del){let s="";for(let i=0;i<m.n;i++){if(ch[k]&&ch[k][i]!==undefined)s+=ch[k][i];else{s=null;break}}if(s===null)continue;j=s;h=H(s)}
+  const L=c.last,id=m.id;if(L[id]===h)continue;
+  const loc=c.get()[id],lh=loc===undefined?"-":H(JSON.stringify(loc));
+  if(!c.ro&&L[id]!==undefined&&lh!==L[id])continue;                         /* เครื่องนี้มีแก้ที่ยังไม่ได้ส่ง -> ของเครื่องนี้ชนะ */
+  if(lh===h){L[id]=h;continue}
+  if(!c.ro&&L[id]===undefined&&loc!==undefined&&c.ts&&c.ts(loc)>m.t)continue; /* ข้อมูลในเครื่องใหม่กว่าบนคลาวด์ */
+  let rec=null,stub=null;
+  if(m.del){try{stub=m.d?JSON.parse(m.d):null}catch(e){}}else{try{rec=JSON.parse(j)}catch(e){continue}}
+  try{c.apply(id,rec,stub)}catch(e){console.error("PWSync apply",e);continue}
+  L[id]=h;(chg[m.ns]||(chg[m.ns]=[])).push(id)}
+ for(const ns in chg){const c=NS[ns];lsS(c.bk,c.last);try{c.done&&c.done(chg[ns])}catch(e){console.error(e)}}
+ P.say(busy?"busy":"ok");tick()}
+try{
+ const app=initializeApp(CFG,"pwsync");let d;
+ try{d=initializeFirestore(app,{experimentalAutoDetectLongPolling:true})}catch(e){d=getFirestore(app)}
+ db=d;
+ P.reg=reg;P.poke=poke;P.ok=1;P.say("wait");
+ P.q.forEach(reg);P.q=[];
+ onSnapshot(query(collection(db,COL),where(documentId(),">=",PFX),where(documentId(),"<","pw`")),onSnap,e=>P.say("error",(e.code||"")+" "+(e.message||"")));
+ addEventListener("online",poke);
+ if(P.pk)poke();
+}catch(e){console.error("PWSync init",e);P.say("error",String(e&&e.message||e))}
+</script>
+<!-- PWSYNC:END -->
 </head>
 <body>
 <div id="app"></div>
@@ -87,7 +159,7 @@ var $=function(i){return document.getElementById(i)};
 function E(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var KEY="out_forms_v1",MEMSTORE=null;
 function load(){try{var x=localStorage.getItem(KEY);return x?JSON.parse(x):{forms:[],seq:0,cur:""}}catch(e){return MEMSTORE||{forms:[],seq:0,cur:""}}}
-function persist(){MEMSTORE=S;try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast("พื้นที่เก็บข้อมูลเต็ม — ลบรูป/ใบเก่า หรือกดส่งออกสำรองก่อน");return false}}
+function persist(){MEMSTORE=S;try{localStorage.setItem(KEY,JSON.stringify(S));PWS.poke();return true}catch(e){toast("พื้นที่เก็บข้อมูลเต็ม — ลบรูป/ใบเก่า หรือกดส่งออกสำรองก่อน");return false}}
 var S=load(),view="edit",F=null,saveT=0;
 if(!S.forms)S.forms=[];if(!S.seq)S.seq=0;
 var EMB=false;try{EMB=window.parent!==window}catch(e){}if(EMB)document.body.classList.add('emb');
@@ -327,6 +399,23 @@ function act(b){var a=b.dataset.a;
 $("app").addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(b)act(b)});
 $("bar").addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(b)act(b)});
 $("app").addEventListener("change",function(e){if(e.target.id!="imp")return;var fl=e.target.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result),n=0;(d.forms||[]).forEach(function(f){if(f&&f.id&&f.items&&!find(f.id)){S.forms.push(f);n++;var k=parseInt(f.no,10);if(k>S.seq)S.seq=k}});persist();paint();toast("นำเข้า "+n+" ใบ")}catch(x){toast("ไฟล์ไม่ถูกต้อง")}};rd.readAsText(fl)});
+
+/* ---------- ซิงค์ข้ามเครื่อง (Firebase) ---------- */
+function pwEditing(){var a=document.activeElement;return!!(a&&a!==document.body&&$("app").contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+PWS.reg({ns:"out",
+ get:function(){var o={};S.forms.forEach(function(f){o[f.id]=f});return o},
+ ts:function(f){return f.ts||0},
+ apply:function(id,rec){var i=S.forms.findIndex(function(x){return x.id==id});
+  if(rec){if(i>=0)S.forms[i]=rec;else S.forms.push(rec);var n=parseInt(rec.no,10);if(n>S.seq)S.seq=n}else if(i>=0)S.forms.splice(i,1);
+  persist()},
+ done:function(ids){
+  if(view=="list"){paint();return}
+  if(F&&ids.indexOf(F.id)>=0){var nf=find(F.id);
+   if(!nf){toast("ใบนี้ถูกลบจากเครื่องอื่น (ถ้าแก้ต่อจะถูกสร้างใหม่)");return}
+   if(pwEditing()){toast("ใบนี้ถูกแก้จากเครื่องอื่น — ที่คุณกำลังแก้จะทับ");return}
+   F=JSON.parse(JSON.stringify(nf));paint();return}
+  if(F&&!find(F.id)&&!used(F)&&F.no<=pad(S.seq))F.no=pad(S.seq+1);
+  if(!pwEditing())paint()}});
 /* เริ่มต้น */
 var last=S.cur&&find(S.cur);F=last?JSON.parse(JSON.stringify(last)):newForm();if(!F.items||!F.items.length)F.items=[newItem()];if(!F.sign)F.sign={req:"",apr:"",grd:""};paint();
 window.__out={S:function(){return S},F:function(){return F},render:renderForm,build:buildPdf,cat:function(){return CAT}};

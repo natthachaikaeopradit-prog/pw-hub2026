@@ -1839,6 +1839,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     onSnapshot(collection(db, COL), (snap) => {
                         const metas = {}, chunks = {}, reqs = [];
                         snap.forEach(d => {
+                            if (d.id.indexOf('pw_') === 0) return;   // เอกสารซิงค์ของใบเบิก/สั่งซื้อ/นำของออก/ตารางงาน (ใช้โดยหน้าอื่น)
                             if (d.id.indexOf('wreq_') === 0) { reqs.push(Object.assign({ id: d.id.slice(5) }, d.data())); return; }   // คำขอเบิก (1 เอกสารต่อ 1 คำขอ ไม่ชนกัน)
                             const m = d.id.match(/^(.*)__c(\d+)$/);
                             if (m) { (chunks[m[1]] = chunks[m[1]] || {})[+m[2]] = d.data().d || ''; }
